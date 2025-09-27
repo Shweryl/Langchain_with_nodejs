@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Chat with Max</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div id="chat"></div>
+  <div class="container">
+    <input id="input" type="text" placeholder="Type your message..." style="width:80%;">
+    <button class="btn" onclick="send()">Send</button>
+  </div>
+
+  <script>
+    async function send() {
+      const input = document.getElementById("input").value;
+      if (!input) return;
+
+      document.getElementById("chat").innerHTML += `<div class="msg user">You: ${input}</div>`;
+      document.getElementById("input").value = "";
+
+      const res = await fetch("http://localhost:3000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ input })
+      });
+      const data = await res.json();
+
+      document.getElementById("chat").innerHTML += `<div class="msg bot">Max: ${data.output}</div>`;
+    }
+  </script>
+</body>
+
+</html>
